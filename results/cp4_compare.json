@@ -2,11 +2,11 @@
   "same_manifest": true,
   "paired": {
     "both_pass": 15,
-    "both_fail": 16,
-    "fixed": 9,
+    "both_fail": 6,
+    "fixed": 19,
     "broken": 0
   },
-  "mcnemar_p": 0.00390625,
-  "delta_pass_hat_k": 0.225,
+  "mcnemar_p": 3.814697265625e-06,
+  "delta_pass_hat_k": 0.475,
   "regressed_cases": []
 }
