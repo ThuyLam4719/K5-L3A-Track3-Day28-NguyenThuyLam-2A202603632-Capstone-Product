@@ -7,6 +7,8 @@
 | --- | --- | --- | --- |
 | Nguyễn Thùy Lam | 2A202603632 | P5 | Phụ trách CP0–CP6 |
 
+Lưu ý: Có thể làm bài cá nhân theo xác nhận của lab coach. Tôi đảm nhiệm toàn bộ vai trò P1–P5.
+
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
 | P1 | Trưởng hợp đồng | CP1 (15–55′) | `starter/contracts.py`; mỗi ranh giới có ca đúng, thiếu, độc |

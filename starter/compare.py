@@ -38,8 +38,9 @@ def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, fro
     return {
         "same_manifest": same_manifest(sha_before, sha_after, frozen_sha),
         "paired": paired,
-        "mcnemar_p": mcnemar_exact_p(paired["fixed"], paired["broken"]),
+        "mcnemar_p": round(mcnemar_exact_p(paired["fixed"], paired["broken"]), 6),
         "delta_pass_hat_k": round(after["pass_hat_k"] - before["pass_hat_k"], 4),
+        "delta_cost_per_solved_vnd": round(after["cost_per_solved_vnd"] - before["cost_per_solved_vnd"], 4),
         "regressed_cases": sorted(case_id for case_id in old.keys() & new.keys()
                                   if old[case_id] and not new[case_id]),
     }

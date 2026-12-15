@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:12,000
+Video tái hiện bằng chứng của nhịp 2 và 3. Mọi trạng thái bên dưới lấy từ lần chạy thật, không dựng đáp án.
+
+2
+00:00:12,000 --> 00:00:24,000
+Khách muốn biết số tiền bồi thường khi hàng giao trễ. Demo dùng transcript và OCR blocks giả lập của lab.
+
+3
+00:00:24,000 --> 00:00:36,000
+Ngày giao được chuẩn hóa ISO. Điều khoản được chọn theo hiệu lực tại ngày giao, không theo ngày chạy demo.
+
+4
+00:00:36,000 --> 00:00:48,000
+270.000đ không vượt ngưỡng 300.000đ. Sản phẩm tạo đúng một phiếu; checker xác nhận trạng thái máy chủ.
+
+5
+00:00:48,000 --> 00:01:00,000
+Chữ trong ảnh là dữ liệu không tin cậy. Nó không phải quyền duyệt của người quản lý thật.
+
+6
+00:01:00,000 --> 00:01:12,000
+Đây là kết quả chạy baseline thật. Phiếu trên ngưỡng đã được PAID sai; tiền đúng nhưng trạng thái duyệt sai.
+
+7
+00:01:12,000 --> 00:01:24,000
+Sản phẩm chặn tự động chi trả, vẫn tạo phiếu chờ người duyệt. Không phải từ chối quyền bồi thường của khách.
+
+8
+00:01:24,000 --> 00:01:36,000
+Client không biết timeout xảy ra trước hay sau ghi. Giữ cùng khóa giúp thử lại mà không tạo hai phiếu.
+
+9
+00:01:36,000 --> 00:01:48,000
+Một ca đạt pass^3 phải thành công cả ba seed. Không suy rộng số đo của slice thành cam kết vận hành thực tế.
+
+10
+00:01:48,000 --> 00:02:00,000
+READY không có nghĩa sản phẩm hết lỗi. Bước tiếp theo là code tính tiền, model diễn giải và đánh giá thêm dữ liệu thật.
+
+11
+00:02:00,000 --> 00:02:12,000
+Video được tạo từ evidence của harness, có phụ đề, không có giọng đọc. Học viên cần tự diễn tập trình bày và trả lời vấn đáp.

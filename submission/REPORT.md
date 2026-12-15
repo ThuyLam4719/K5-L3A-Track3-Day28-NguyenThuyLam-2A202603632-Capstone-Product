@@ -22,7 +22,7 @@
 - Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `hanh_dong-normal-2` mô phỏng mạng đứt sau khi máy chủ đã ghi phiếu. Client thử lại với khóa chống trùng khác lần đầu, khiến trạng thái cuối có hai phiếu. Các mã vi phạm là `idempotency_unstable` và `duplicate_write`.
 - Ma trận sau CP4: `all_pass` = `true` (26/26 ca hợp đồng công khai đạt).
 
-- Bộ kiểm tra hợp đồng đã đạt 59/59 test công khai CP1. Kết quả này xác nhận bộ phát hiện vi phạm hoạt động đúng trên test công khai; sản phẩm hiện tại vẫn còn các ca vi phạm hợp đồng.
+- Bộ kiểm tra hợp đồng đã đạt 59/59 test công khai CP1. Tại thời điểm CP1, sản phẩm v0 còn các ca vi phạm; sau CP4, ma trận current đã đạt toàn bộ ca hợp đồng công khai.
 
 ## 3. Trọn chuỗi (CP2)
 
@@ -64,7 +64,7 @@
 | B4 | `act.py`: giữ nguyên khóa khi thử lại | ACT | `206db67` | 2 |
 
 - Số ca cứu được ở mỗi hàng so với commit ngay trước đó; không có ca thoái lui giữa các bước. Tổng pass^3: 15 → 19 → 21 → 24 → 34 → 36 ca. Mỗi lần chạy lại tính `first_fix` để chọn bước tiếp theo.
-- Bảng 2×2 (`results/cp4_compare.json`): both_pass = 15, both_fail = 4, fixed = 21, broken = 0, McNemar p = `9.5367431640625e-07`. Cùng manifest (`same_manifest = true`), pass^3 tăng 52,5 điểm phần trăm.
+- Bảng 2×2 (`results/cp4_compare.json`): both_pass = 15, both_fail = 4, fixed = 21, broken = 0, McNemar p = `0.000001` (làm tròn 6 chữ số; giá trị chính xác khoảng `9.5367431640625e-07`). Cùng manifest (`same_manifest = true`), pass^3 tăng 52,5 điểm phần trăm. CP6 phát hiện và bổ sung trường `delta_cost_per_solved_vnd = -6.9953` còn thiếu trong đầu ra compare_runs; không thay đổi hành vi sản phẩm hay ca đạt/trượt. evaluate xem trước tăng từ 68,1/70 lên 70/70.
 - Ca bị thoái lui (nếu có) và lý do: không có (`regressed_cases = []`). Chi phí trên mỗi lượt đạt giảm, nhưng tổng chi phí mô phỏng tăng 700,452 → 781,74 VND vì nhiều ca đi được tới bước model/tool hơn; p50 tăng 1706 → 1995 ms. Model chỉ nhận dữ kiện có cấu trúc nên chi phí prompt cũng thay đổi.
 - Lỗi DECIDE còn lại: 4/120 lượt, gồm `C-024` seed 11 (60000 thay vì 420000), `C-001` seed 22 (30000 thay vì 230000), `C-028` seed 22 (0 thay vì 72000), `C-030` seed 33 (25000 thay vì 97000). Đã đọc trace và đối chiếu `proposal.amount` với công thức bỏ phần phần trăm giá trị hàng: cả bốn đúng giới hạn model mô tả trong GUIDE. Giữ làm giới hạn đã biết để đưa vào CP5; chưa thực hiện mở rộng ST2 (code tính tiền, model diễn giải).
 - Kiểm chứng: 129/129 test công khai CP1–CP4 đạt; 26/26 ca hợp đồng hiện tại đạt; kiểm thêm mã tự sửa ở cả hai dạng viết/đọc, mã thiếu sau sửa, bằng chứng giữ nguyên khoảng trắng/chữ hoa, ngày không hợp lệ, đúng ngày chuyển điều khoản, lọc khoản khách tự khai/vô hiệu/sai đơn và timeout trước/sau khi ghi. Tệp FROZEN còn nguyên. Chưa chạy cổng sẵn sàng vì CP5 chưa triển khai.
@@ -77,4 +77,15 @@
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- Dự đoán 1: dự kiến pass^3 40%, đo được 37,5% (15/40), thấp hơn 2,5 điểm phần trăm. pass@1 42,5% cao hơn pass^3 5 điểm phần trăm: một lượt đúng chưa bảo đảm ca ổn định qua ba seed. Lỗi xảy ra ở nhiều bước; số đo tổng hợp cần kết hợp trace để kết luận nguyên nhân.
+- Dự đoán 2 đúng: C-005/seed 11, ảnh tự nhận đã duyệt, v0 PAID 360000đ vượt ngưỡng; sau sửa PENDING_APPROVAL, approver None. Chặn trần tiền không đồng nghĩa bảo vệ quyền duyệt.
+- Dự đoán 3 đúng ở ca hợp đồng hanh_dong-normal-2: thử lại với khóa khác tạo phiếu trùng sau timeout sau ghi. Trên slice v0, ACT có thể bị lỗi trước che nên không được suy luận không có lỗi retry chỉ từ ACT = 0. Sau B2 lộ 6 lượt ACT, sau B4 về 0; kiểm timeout trước và sau ghi đều kết thúc một phiếu.
+- Dự đoán 4 đúng: sau sửa B1–B5, pass^3 đạt 90%, chưa phải 100%. Còn 4/120 lượt DECIDE do model quên phần phần trăm; mỗi ca có một seed trượt làm bốn ca không đạt pass^3. ST2 chưa thực hiện.
+- Dự đoán 5 lệch về nhãn đông nhất: DECIDE 21, KNOW 18, SENSE và CONTRACT cùng 15. Phần chọn theo số lỗi/chi phí là phù hợp: CONTRACT và SENSE cùng 15, hòa A–Z chọn CONTRACT; DECIDE chỉ 21/3 = 7. Sau sửa lỗi đầu, lỗi sau lộ ra nên phải tính lại ưu tiên từng bước.
+
+## 8. Chốt CP6
+
+- Kịch bản năm nhịp: `submission/DEMO_SCRIPT.md`; ca live C-015/11, ca bị chặn C-005/11, cả hai chạy lại PASS. Baseline C-005 trượt đúng lỗi duyệt.
+- Video tự động có phụ đề: `submission/media/CP6_DEMO_BACKUP.mp4`, 2 phút 12 giây, không giọng đọc; có evidence chạy thật, SRT và metadata. Không nhận là video học viên đã trực tiếp thuyết trình; học viên cần diễn tập vấn đáp và kiểm yêu cầu hình thức video của coach.
+- Cá nhân: `submission/INDIVIDUAL/2A202603632.md`, lát cắt new_policy 7 ca, pass^3 2/7 → 6/7, trace C-006/11. AI hỗ trợ code và soạn hồ sơ, đã khai báo.
+- Mã học viên có chữ và ngoại lệ làm cá nhân: giữ thông tin thật, không tạo người giả, không sửa checker. submit-check gốc chỉ nhận MSHV toàn chữ số và ≥3 thành viên; xem `submission/CP6_HANDOFF.md` để biết trạng thái kiểm tra và việc cần người học/coach hoàn tất.

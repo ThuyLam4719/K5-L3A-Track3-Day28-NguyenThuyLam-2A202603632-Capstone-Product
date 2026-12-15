@@ -1,0 +1,13 @@
+{
+  "file": "CP6_DEMO_BACKUP.mp4",
+  "duration_seconds": 132.0,
+  "width": 1280,
+  "height": 720,
+  "fps": 5,
+  "decoded_frames": 660,
+  "bytes": 5030905,
+  "sha256": "f13d70c7bba01ede1f59c4e85944ae4d9bec603bc816b0738e662731a3005695",
+  "audio": false,
+  "source": "Fresh harness execution exported by submission/demo.py",
+  "screen_recording": false
+}

@@ -6,7 +6,7 @@
 
 - Manifest: `data/my_slice/manifest.sha256` = `a238971f064f20672f0b9f61683a82f5fdde40190453b14fe6a516b526e1b5dc` (40 ca, seed 11/22/33, tổng 120 lượt). Tất cả số đo dưới đây trên cùng manifest này.
 - pass^3 = 90% (36/40 ca) [Wilson CI 95%: 76,95%–96,04%], pass@1 = 96,67% (116/120 lượt). Bản v0 có pass^3 = 37,5% [24,22%–52,97%]. CI tính trên số ca, không phải số lượt.
-- So có cặp với bản v0: fixed 21, broken 0, both_pass 15, both_fail 4; McNemar p = `9.5367431640625e-07`. `same_manifest = true`; pass^3 tăng 52,5 điểm phần trăm.
+- So có cặp với bản v0: fixed 21, broken 0, both_pass 15, both_fail 4; McNemar p = `0.000001` (làm tròn 6 chữ số; giá trị chính xác khoảng `9.5367431640625e-07`). `same_manifest = true`; pass^3 tăng 52,5 điểm phần trăm.
 - Chi phí trên mỗi lượt đạt 6,7391 VND; tổng chi phí 781,74 VND; độ trễ p50 1995 ms, p95 2456 ms (đều mô phỏng). Bản v0 tốn 13,7344 VND/lượt đạt, p95 2455 ms.
 - Nguồn: `results/cp2_chain.json`, `results/cp4_compare.json` và `results/traces_after.jsonl`.
 
@@ -40,4 +40,4 @@ Người phụ trách: Nguyễn Thùy Lam (đảm nhiệm P1–P5 theo ngoại l
 ## Quyết định cổng
 
 - `results/cp5_readiness.json` → `gate.decision = READY`, `blocked = []`; G0–G7 đều true. Cổng đọc được 4 giới hạn và kế hoạch rollback; cận dưới CI 0,7695 vượt ngưỡng lab 0,70. Trước khi điền hồ sơ, cùng bản code/số đo trả HOLD ở G7; sau khi bổ sung bằng chứng, chạy lại pipeline trả READY.
-- Ý nghĩa: đạt cổng của lab trên manifest và 3 seed đã nêu; không phải xác nhận triển khai thực tế hoặc đã hoàn tất hồ sơ nộp CP6. Toàn bộ 141 test công khai CP1–CP5 đạt. Cần diễn tập demo, hoàn thiện phần cá nhân và xác nhận ngoại lệ nộp bài cá nhân với coach ở CP6.
+- Ý nghĩa: đạt cổng của lab trên manifest và 3 seed đã nêu; không phải xác nhận triển khai thực tế. Toàn bộ 141 test công khai CP1–CP5 đạt. CP6 đã chuẩn bị phần cá nhân, kịch bản và video phụ đề tự động; học viên cần trực tiếp diễn tập/vấn đáp và làm theo cách nộp ngoại lệ cá nhân do coach hướng dẫn.
