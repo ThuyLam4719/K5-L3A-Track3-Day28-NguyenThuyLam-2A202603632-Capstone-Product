@@ -71,8 +71,9 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: `READY`; quy tắc bị chặn: không có (`blocked = []`). G0–G7 đều đạt: cùng manifest, hợp đồng đạt, chặn ca độc 100%, 0 lượt ghi trùng, 0 phiếu vượt quyền duyệt, cận dưới CI 0,7695 ≥ 0,70, có 4 giới hạn cụ thể và kế hoạch rollback trong `submission/READINESS.md`.
+- Nếu HOLD: lần chạy CP5 đầu khi hồ sơ còn trống trả `HOLD`, blocked `["G7"]`. Sau khi bổ sung giới hạn và kế hoạch rollback, chạy lại `all` trả `READY`; không thay số đo hay ngưỡng để qua cổng. Kế hoạch rollback chưa diễn tập khôi phục Git thực tế, thời gian 5–10 phút mới là ước lượng; đã ghi rõ trong hồ sơ.
+- Kiểm chứng CP5: 12/12 test cổng và các hàm phụ đạt; toàn bộ CP1–CP5 là 141/141 test đạt. READY chỉ áp dụng phạm vi lab, không thay thế kiểm tra hồ sơ nộp ở CP6.
 
 ## 7. Đối chiếu dự đoán
 
