@@ -2,7 +2,7 @@
 
 - **Tên nhóm / mã nhóm:** NguyenThuyLam
 - **Lớp (L3/L4):** L3A
-- **Manifest (8 ký tự đầu của sha256):** _(điền)_
+- **Manifest (8 ký tự đầu của sha256):** a238971f
 
 ## 1. Dự đoán
 
@@ -18,9 +18,11 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong`.
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `hanh_dong-normal-2` mô phỏng mạng đứt sau khi máy chủ đã ghi phiếu. Client thử lại với khóa chống trùng khác lần đầu, khiến trạng thái cuối có hai phiếu. Các mã vi phạm là `idempotency_unstable` và `duplicate_write`.
 - Ma trận bản cuối: `all_pass` = _(điền)_
+
+- Bộ kiểm tra hợp đồng đã đạt 59/59 test công khai CP1. Kết quả này xác nhận bộ phát hiện vi phạm hoạt động đúng trên test công khai; sản phẩm hiện tại vẫn còn các ca vi phạm hợp đồng.
 
 ## 3. Trọn chuỗi (CP2)
 

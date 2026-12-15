@@ -5,7 +5,7 @@
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| Nguyễn Thùy Lam | 2A202603632 | All | All |
+| Nguyễn Thùy Lam | 2A202603632 | P5 | Phụ trách CP0–CP6 |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
