@@ -54,7 +54,7 @@ Manifest: `a238971f064f20672f0b9f61683a82f5fdde40190453b14fe6a516b526e1b5dc`, 40
 - Tệp đã tạo: [CP6_DEMO_BACKUP.mp4](media/CP6_DEMO_BACKUP.mp4), dài 2 phút 12 giây, 1280×720, khoảng 5 MB; [phụ đề SRT](media/CP6_DEMO_BACKUP.srt).
 - Video trình diễn tự động tái hiện evidence của harness chạy thật, có chữ giải thích, không giọng đọc. Không phải quay màn hình học viên thuyết trình; cần xác nhận coach chấp nhận hình thức này hoặc quay thêm trực tiếp khi được yêu cầu.
 - Nội dung gồm nhịp 2 và 3, bổ sung số đo/giới hạn. [Bằng chứng gốc](media/demo_evidence.json), [metadata video](media/video_metadata.json).
-- Link trực tuyến: chưa có link đã xuất bản. MP4 đã sẵn sàng tải lên Drive/YouTube không công khai hoặc đính kèm; không điền URL giả để qua kiểm tra.
+- Link trực tuyến: https://drive.google.com/file/d/15_ALPDe1yqh81ZHMAHg3iiq8lzmdMT3l/view?usp=sharing
 - Tái tạo: `.venv\Scripts\python.exe submission/demo.py --export-video-evidence` rồi `py -3.13 submission/render_demo_video.py`. Bộ dựng dùng Pillow/numpy/OpenCV có sẵn cho Python 3.13 trên máy; không đổi requirements của bài.
 
 ## Trạng thái diễn tập
