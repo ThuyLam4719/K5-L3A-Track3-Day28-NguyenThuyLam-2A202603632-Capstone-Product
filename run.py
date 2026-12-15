@@ -53,12 +53,7 @@ TEAM_RE = re.compile(r"^[A-Z0-9_-]{2,24}$")
 
 def read_team() -> str:
     p = LAB / "TEAM.txt"
-    if not p.exists():
-        return ""
-    data = p.read_bytes()
-    # Windows PowerShell redirection writes UTF-16 with a byte order mark.
-    encoding = "utf-16" if data.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
-    return data.decode(encoding).strip().upper()
+    return p.read_text(encoding="utf-8").strip().upper() if p.exists() else ""
 
 
 def say(ok: bool, name: str, hint: str = "") -> None:

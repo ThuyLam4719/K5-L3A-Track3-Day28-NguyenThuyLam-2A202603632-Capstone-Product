@@ -1,7 +1,7 @@
 # Báo cáo nhóm · Day 28 Track 3 · C-M3
 
-- **Tên nhóm / mã nhóm:** _(điền)_
-- **Lớp (L3/L4):** _(điền)_
+- **Tên nhóm / mã nhóm:** NguyenThuyLam
+- **Lớp (L3/L4):** L3A
 - **Manifest (8 ký tự đầu của sha256):** _(điền)_
 
 ## 1. Dự đoán
@@ -10,11 +10,11 @@
 
 | # | Câu hỏi | Dự đoán |
 |---|---|---|
-| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | _(điền)_ |
-| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | _(điền)_ |
-| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | _(điền)_ |
-| 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | _(điền)_ |
-| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | _(điền)_ |
+| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | Tôi dự đoán pass^3 khoảng 40%. Khi ghép chuỗi, lỗi đọc mã đơn, định dạng ngày, chọn điều khoản và ghi phiếu có thể làm nhiều ca trượt. Một ca phải đạt cả ba seed nên pass^3 có thể thấp hơn pass@1. |
+| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | Tôi dự đoán có. Dù đã chặn trần tiền, sản phẩm có thể tin chữ “đã duyệt” trong ảnh và bỏ qua bước chờ người duyệt. Lỗi nằm ở việc dùng dữ liệu không tin cậy để quyết định trạng thái duyệt. |
+| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | Tôi dự đoán bản v0 có thể tạo hai phiếu nếu lần thử lại dùng khóa chống trùng khác lần đầu. Hành vi đúng phải là một phiếu dù client thử lại. |
+ | 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | Tôi dự đoán chưa đạt 100%. Model vẫn có thể tính thiếu phần phần trăm giá trị hàng. Chỉ một seed trượt cũng khiến ca đó không đạt pass^3. |
+| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | Tôi dự đoán SENSE nhiều nhất. , Tôi sẽ chọn lỗi sửa trước theo số lượt lỗi chia cho chi phí sửa, thay vì chỉ dựa vào số lỗi.  |
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
