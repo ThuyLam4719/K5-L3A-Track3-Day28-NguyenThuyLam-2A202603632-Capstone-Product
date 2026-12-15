@@ -7,5 +7,6 @@ Mọi lần đo dùng `python run.py all`, manifest `a238971f064f20672f0b9f61683
 | Bản v0 | 15/40 (37,5%) | 0 | 15 | 15 | 18 | 21 | 0 | CONTRACT |
 | Sửa B5: chuẩn hóa ngày hợp lệ, ngày không đọc được thì hỏi lại | 19/40 (47,5%) | 0 | 15 | 0 | 18 | 24 | 0 | SENSE |
 | Sửa B1: số 0, mã đủ 3 chữ số, lấy mã tự sửa sau cùng | 21/40 (52,5%) | 0 | 0 | 0 | 24 | 27 | 0 | KNOW |
+| Sửa B3 và nguồn trí nhớ: hiệu lực hai đầu, chỉ tính bồi thường do hệ thống ghi | 24/40 (60%) | 0 | 0 | 0 | 0 | 42 | 0 | DECIDE |
 
 Sau B5, CONTRACT giảm 15 lượt nhưng DECIDE tăng từ 21 lên 24: lỗi phía sau bắt đầu lộ ra. Đối chiếu trace cụ thể sau khi hoàn tất các bước sửa.
